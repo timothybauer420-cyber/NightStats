@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1a1e">
+<title>Night Stats – Konto löschen</title>
+<style>
+@font-face{font-family:Figtree;src:url(figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
+:root{--bg:#0b1a1e;--card:#12262b;--up:#1b353b;--line:#27454c;--ink:#eaf3f0;--dim:#a3bab8;--mint:#2f9e8c;--mintL:#8fe0cf;--coral:#e0705c;--coralL:#ffb3a2}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 17px/1.5 Figtree,system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+.sky{position:relative;height:42vh;min-height:220px;max-height:380px;overflow:hidden;background:linear-gradient(#0b1a1e,#2c6a68)}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+.tw{animation:tw 4s ease-in-out infinite}.tw:nth-child(3n){animation-delay:-1.3s}.tw:nth-child(3n+1){animation-delay:-2.6s}
+@keyframes tw{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.tw{animation:none}}
+main{flex:1;width:min(100%,460px);margin:-56px auto 0;padding:0 18px 32px;position:relative}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px 22px 22px;box-shadow:0 24px 60px #0007}
+.badge{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin:0 0 14px;background:var(--up)}
+.badge svg{width:34px;height:34px}
+h1{font-size:28px;line-height:1.2;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 12px;color:var(--dim)}
+p.lead{color:var(--ink)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:18px;border:0;border-radius:30px;background:var(--mintL);color:#0b1a1e;font:600 18px Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.55}
+label{display:block;margin:14px 0 0;font-size:15px;color:var(--dim)}
+input{display:block;width:100%;margin-top:6px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);font:400 17px Figtree,system-ui,sans-serif}
+input:focus{outline:2px solid var(--mintL);outline-offset:1px}
+.err{color:var(--coralL);min-height:1.5em;margin:10px 0 0;font-size:15px}
+.note{margin-top:16px;padding:12px 14px;border-radius:16px;background:var(--up);font-size:15px;color:var(--dim)}
+footer{text-align:center;color:var(--dim);font-size:13px;padding:0 18px 24px;opacity:.8}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+<svg viewBox="0 0 800 380" preserveAspectRatio="xMidYMax slice">
+<g fill="#d8efe8"><circle class="tw" cx="80" cy="60" r="1.6"/><circle class="tw" cx="170" cy="120" r="1.1"/><circle class="tw" cx="260" cy="45" r="1.4"/><circle class="tw" cx="340" cy="150" r="1"/><circle class="tw" cx="420" cy="80" r="1.5"/><circle class="tw" cx="610" cy="140" r="1.2"/><circle class="tw" cx="690" cy="55" r="1.6"/><circle class="tw" cx="750" cy="170" r="1"/><circle class="tw" cx="40" cy="190" r="1.1"/><circle class="tw" cx="470" cy="200" r="1"/></g>
+<circle cx="560" cy="88" r="30" fill="#f6e3c8"/><circle cx="572" cy="80" r="27" fill="#163e42" opacity=".18"/>
+<path d="M0 300 Q120 230 240 270 T480 250 T800 240 V380 H0Z" fill="#23585a"/>
+<path d="M0 330 Q160 280 330 315 T640 300 T800 310 V380 H0Z" fill="#163e42"/>
+<g fill="#0f2b2f"><path d="M150 330 l18 -60 l18 60z"/><path d="M172 334 l14 -46 l14 46z"/><path d="M590 322 l20 -66 l20 66z"/><path d="M618 326 l15 -50 l15 50z"/><path d="M640 330 l12 -40 l12 40z"/></g>
+</svg>
+</div>
+<main>
+<div class="card">
+  <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb3a2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></div>
+  <h1 id="ttl">Konto löschen</h1>
+  <form id="f" autocomplete="on">
+    <p class="lead">Hier löschst du dein Night-Stats-Konto, auch ohne die App.</p>
+    <p>Gelöscht werden dein Konto, deine verschlüsselte Sicherung auf dem Server und die Zuordnung deiner Käufe. Das lässt sich nicht rückgängig machen. Daten, die nur auf deinem Handy liegen, löschst du in der App unter „Mehr“ › „Daten“ › „Alles löschen“.</p>
+    <label>E-Mail<input type="email" id="em" autocomplete="username" required></label>
+    <label>Passwort<input type="password" id="pw" autocomplete="current-password" required></label>
+    <label style="display:flex;gap:10px;align-items:flex-start;color:var(--ink)"><input type="checkbox" id="sure" style="width:22px;height:22px;margin:2px 0 0;flex:none">Ich will mein Konto endgültig löschen.</label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" id="go" type="submit" style="background:var(--coralL)">Konto endgültig löschen</button>
+    <p style="margin:16px 0 0;font-size:15px">Passwort vergessen? Setz es in der App mit „Passwort vergessen?“ zurück und komm dann wieder hierher.</p>
+  </form>
+  <div id="done" hidden>
+    <p class="lead">Dein Konto und deine Sicherung sind gelöscht.</p>
+    <p>Danke, dass du Night Stats ausprobiert hast.</p>
+  </div>
+</div>
+</main>
+<footer><a href="./" style="color:inherit">Night Stats</a> · Demili</footer>
+<script>
+(() => {
+  const SB = 'https://rafxgpvdsrsjyptyacvn.supabase.co', KEY = 'sb_publishable_oShWu7BBLZ6JcrwZmkKVzA_M6vABTi-';
+  const $ = s => document.querySelector(s), H = { apikey: KEY, 'Content-Type': 'application/json' };
+  $('#f').onsubmit = async e => {
+    e.preventDefault(); const em = $('#em').value.trim(), pw = $('#pw').value;
+    if (!$('#sure').checked) return $('#err').textContent = 'Bitte bestätige, dass du löschen willst.';
+    $('#go').disabled = true; $('#err').textContent = 'Wird gelöscht …';
+    try {
+      let r = await fetch(SB + '/auth/v1/token?grant_type=password', { method: 'POST', headers: H, body: JSON.stringify({ email: em, password: pw }) });
+      let j = await r.json().catch(() => ({}));
+      if (!r.ok) throw Error(/invalid login/i.test(j.error_description || j.msg || '') ? 'E-Mail oder Passwort falsch.' : /not confirmed/i.test(j.error_description || j.msg || '') ? 'Dieses Konto wurde nie bestätigt. Es wird nach einiger Zeit automatisch nicht mehr nutzbar.' : r.status === 429 ? 'Zu viele Versuche. Warte ein paar Minuten.' : 'Anmeldung ging nicht (' + r.status + ').');
+      r = await fetch(SB + '/rest/v1/rpc/delete_my_account', { method: 'POST', headers: { ...H, Authorization: 'Bearer ' + j.access_token }, body: '{}' });
+      if (!r.ok) throw Error('Löschen ging nicht (' + r.status + '). Versuch es später noch einmal.');
+      $('#pw').value = ''; $('#f').hidden = true; $('#done').hidden = false; $('#ttl').textContent = 'Konto gelöscht';
+    } catch (x) { $('#err').textContent = x.message; $('#go').disabled = false; }
+  };
+})();
+</script>
+</body>
+</html>
