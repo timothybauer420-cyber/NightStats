@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+
+<meta name="theme-color" content="#0b1a1e">
+<title>Night Stats – Datenschutzerklärung</title>
+<style>
+@font-face{font-family:Figtree;src:url(figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
+:root{--bg:#0b1a1e;--card:#12262b;--up:#1b353b;--line:#27454c;--ink:#eaf3f0;--dim:#a3bab8;--mint:#2f9e8c;--mintL:#8fe0cf;--coral:#e0705c;--coralL:#ffb3a2}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 17px/1.5 Figtree,system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+.sky{position:relative;height:42vh;min-height:220px;max-height:380px;overflow:hidden;background:linear-gradient(#0b1a1e,#2c6a68)}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+.tw{animation:tw 4s ease-in-out infinite}.tw:nth-child(3n){animation-delay:-1.3s}.tw:nth-child(3n+1){animation-delay:-2.6s}
+@keyframes tw{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.tw{animation:none}}
+main{flex:1;width:min(100%,460px);margin:-56px auto 0;padding:0 18px 32px;position:relative}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px 22px 22px;box-shadow:0 24px 60px #0007}
+.badge{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin:0 0 14px;background:var(--up)}
+.badge svg{width:34px;height:34px}
+h1{font-size:28px;line-height:1.2;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 12px;color:var(--dim)}
+p.lead{color:var(--ink)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:18px;border:0;border-radius:30px;background:var(--mintL);color:#0b1a1e;font:600 18px Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.55}
+label{display:block;margin:14px 0 0;font-size:15px;color:var(--dim)}
+input{display:block;width:100%;margin-top:6px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);font:400 17px Figtree,system-ui,sans-serif}
+input:focus{outline:2px solid var(--mintL);outline-offset:1px}
+.err{color:var(--coralL);min-height:1.5em;margin:10px 0 0;font-size:15px}
+.note{margin-top:16px;padding:12px 14px;border-radius:16px;background:var(--up);font-size:15px;color:var(--dim)}
+footer{text-align:center;color:var(--dim);font-size:13px;padding:0 18px 24px;opacity:.8}
+[hidden]{display:none!important}
+.doc{width:min(100%,720px)}.doc h2{font-size:20px;margin:28px 0 8px;color:var(--ink)}.doc h3{font-size:17px;margin:18px 0 6px;color:var(--ink)}.doc p,.doc li{color:var(--dim)}.doc ul{margin:0 0 12px;padding-left:22px}.doc li{margin:4px 0}.doc a{color:var(--mintL)}.doc b{color:var(--ink);font-weight:600}.toc{columns:2;column-gap:24px;font-size:15px}@media(max-width:520px){.toc{columns:1}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+<svg viewBox="0 0 800 380" preserveAspectRatio="xMidYMax slice">
+<g fill="#d8efe8"><circle class="tw" cx="80" cy="60" r="1.6"/><circle class="tw" cx="170" cy="120" r="1.1"/><circle class="tw" cx="260" cy="45" r="1.4"/><circle class="tw" cx="340" cy="150" r="1"/><circle class="tw" cx="420" cy="80" r="1.5"/><circle class="tw" cx="610" cy="140" r="1.2"/><circle class="tw" cx="690" cy="55" r="1.6"/><circle class="tw" cx="750" cy="170" r="1"/><circle class="tw" cx="40" cy="190" r="1.1"/><circle class="tw" cx="470" cy="200" r="1"/></g>
+<circle cx="560" cy="88" r="30" fill="#f6e3c8"/><circle cx="572" cy="80" r="27" fill="#163e42" opacity=".18"/>
+<path d="M0 300 Q120 230 240 270 T480 250 T800 240 V380 H0Z" fill="#23585a"/>
+<path d="M0 330 Q160 280 330 315 T640 300 T800 310 V380 H0Z" fill="#163e42"/>
+<g fill="#0f2b2f"><path d="M150 330 l18 -60 l18 60z"/><path d="M172 334 l14 -46 l14 46z"/><path d="M590 322 l20 -66 l20 66z"/><path d="M618 326 l15 -50 l15 50z"/><path d="M640 330 l12 -40 l12 40z"/></g>
+</svg>
+</div>
+<main class="doc">
+<div class="card">
+<h1>Datenschutzerklärung</h1>
+<p>für die App Night Stats und diese Webseite. Stand: Dezember 2026.</p>
+
+<h2>Kurz gesagt</h2>
+<ul>
+<li>Deine Nächte, Aufnahmen und Notizen werden auf deinem Handy ausgewertet und bleiben dort.</li>
+<li>Ein Konto ist freiwillig. Ohne Konto werden keine Daten an mich übertragen.</li>
+<li>Mit E-Mail-Konto oder ohne Konto wird deine Sicherung auf dem Handy mit deinem Passwort verschlüsselt. Ich kann sie nicht lesen.</li>
+<li>Keine Werbung, kein Tracking, keine Analyse-Dienste, kein Verkauf von Daten.</li>
+</ul>
+
+<h2>Verantwortlich</h2>
+<p><b>Maximilian Milinovsky</b><br>3100 St. Pölten, Österreich<br>E-Mail: <a href="mailto:timothybauer420@gmail.com">timothybauer420@gmail.com</a></p>
+
+<h2>1. Daten auf deinem Handy</h2>
+<p>Damit die App deinen Schlaf schätzen kann, verarbeitet sie auf deinem Gerät:</p>
+<ul>
+<li><b>Mikrofon:</b> Während einer Nacht misst die App Lautstärke und Geräusche, etwa Schnarchen oder Sprechen. Die Auswertung passiert auf dem Handy. Kurze Tonaufnahmen von auffälligen Geräuschen werden nur auf dem Handy gespeichert und gehen nie an einen Server.</li>
+<li><b>Schlafdaten:</b> Schlafzeiten, Schlafphasen-Schätzung, Qualität, Stimmung, Notizen und Traumtagebuch, Schlagworte, Wecker und Einstellungen.</li>
+<li><b>Kamera:</b> nur für den QR-Code-Wecker. Das Kamerabild wird auf dem Handy ausgewertet und nicht gespeichert.</li>
+<li><b>Bewegung (Vibration), Benachrichtigungen, Wecker:</b> nur auf dem Gerät.</li>
+</ul>
+<p>Schlafdaten können Gesundheitsdaten sein. Deshalb verlassen sie dein Handy nur, wenn du selbst eine Sicherung einrichtest (Punkt 2), und bei E-Mail-Konto und „Ohne Konto“ nur verschlüsselt. Rechtsgrundlage ist die Bereitstellung der App, die du nutzen willst (Art. 6 Abs. 1 lit. b DSGVO), und für Gesundheitsdaten deine ausdrückliche Entscheidung, die Funktionen zu nutzen (Art. 9 Abs. 2 lit. a DSGVO). Löschen kannst du alles in der App unter „Mehr“ › „Daten“ › „Alles löschen“ oder indem du die App deinstallierst.</p>
+
+<h2>2. Konto und Sicherung (freiwillig)</h2>
+<p>Du kannst einen von drei Wegen wählen oder keinen.</p>
+
+<h3>Mit E-Mail</h3>
+<p>Gespeichert werden deine E-Mail-Adresse, ein Fingerabdruck deines Passworts (nicht das Passwort selbst), Zeitpunkte von Anmeldungen und technische Protokolle mit IP-Adresse sowie deine Sicherung. Die Sicherung wird auf deinem Handy mit einem Schlüssel aus deinem Passwort verschlüsselt (AES-256). Ich und der Dienstleister sehen nur unlesbare Daten.</p>
+<p>Dienstleister ist <b>Supabase Inc.</b> mit Servern in Frankfurt am Main (EU). Supabase verarbeitet die Daten in meinem Auftrag (Art. 28 DSGVO). Bestätigungs- und Passwort-Mails werden ebenfalls über Supabase verschickt. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO. Die Daten bleiben gespeichert, bis du dein Konto löschst.</p>
+
+<h3>Mit Google</h3>
+<p>Du meldest dich über Google an. Die App erhält deine E-Mail-Adresse und Zugriff auf einen versteckten App-Ordner in deinem Google Drive, nicht auf deine übrigen Dateien. Dort legt sie die Sicherung ab. <b>Diese Sicherung ist nicht zusätzlich verschlüsselt</b> und liegt in deinem Google-Konto. An mich werden dabei keine Daten übertragen. Für die Verarbeitung bei Google ist <b>Google Ireland Limited</b> verantwortlich, es gilt die <a href="https://policies.google.com/privacy" rel="noopener">Datenschutzerklärung von Google</a>. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</p>
+
+<h3>Ohne Konto</h3>
+<p>Die App schreibt eine verschlüsselte Sicherungsdatei in einen Ordner, den du auswählst, zum Beispiel einen Cloud-Ordner. Wohin diese Datei dann geht, entscheidest du und der jeweilige Anbieter. An mich wird nichts übertragen.</p>
+
+<h2>3. Dienste, die die App direkt aufruft</h2>
+<p>Bei diesen Funktionen baut dein Handy eine Verbindung zum jeweiligen Anbieter auf. Dabei erhält er technisch deine IP-Adresse und Geräteinformationen wie den Browsertyp.</p>
+<ul>
+<li><b>YouTube (Google):</b> Für Videos in deiner Einschlafbibliothek lädt die App Vorschaubilder von i.ytimg.com und Titel über youtube.com. Abgespielt wird über youtube-nocookie.com. Erst beim Abspielen können Cookies gesetzt werden. Google kann Daten in die USA übermitteln, Google ist dafür nach dem EU-US Data Privacy Framework zertifiziert.</li>
+<li><b>noembed.com:</b> Findet YouTube den Titel eines Links nicht, fragt die App ihn bei noembed.com ab. Übertragen wird dabei der Link.</li>
+<li><b>Open-Meteo:</b> Wenn du in der App einen Ort für das Wetter einträgst, sendet sie diesen Ortsnamen und später dessen Koordinaten an Open-Meteo, um die Wettervorhersage zu laden. Dein genauer Standort wird nicht verwendet.</li>
+<li><b>Spracheingabe:</b> Wenn du einen Traum einsprichst, nutzt die App die Spracherkennung deines Handys. Je nach Gerät läuft sie auf dem Handy oder beim Anbieter des Spracherkennungs-Dienstes, meist Google.</li>
+<li><b>Musik-Apps:</b> Für Qobuz, Spotify und ähnliche öffnet oder steuert die App die jeweilige App auf deinem Handy. Dafür gelten deren Datenschutzbestimmungen.</li>
+<li><b>Lichtwecker:</b> Die Verbindung zu Home Assistant oder Philips Hue läuft direkt in deinem Heimnetz. Zugangsdaten bleiben auf dem Handy und kommen nicht in Sicherungen.</li>
+</ul>
+<p>Rechtsgrundlage ist die Bereitstellung der jeweiligen Funktion, die du nutzt (Art. 6 Abs. 1 lit. b DSGVO).</p>
+
+<h2>4. Diese Webseite</h2>
+<p>Die Webseite liegt bei <b>GitHub Pages</b> (GitHub Inc., USA). Beim Aufruf speichert GitHub technische Daten wie IP-Adresse und Zeitpunkt, um die Seite auszuliefern und zu schützen. GitHub ist nach dem EU-US Data Privacy Framework zertifiziert. Die Seite setzt keine Cookies und lädt keine fremden Schriften oder Analyse-Dienste. Die Bestätigungs- und Löschseite sprechen direkt mit Supabase (siehe Punkt 2). Rechtsgrundlage: berechtigtes Interesse an einer sicheren, funktionierenden Webseite (Art. 6 Abs. 1 lit. f DSGVO).</p>
+
+<h2>5. Käufe</h2>
+<p>Derzeit gibt es in der App keine Käufe. Kommen welche dazu, wird diese Erklärung vorher ergänzt.</p>
+
+<h2>6. Deine Rechte</h2>
+<p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO). Eine Einwilligung kannst du jederzeit für die Zukunft widerrufen. Schreib dazu an die E-Mail-Adresse oben.</p>
+<p>Dein E-Mail-Konto kannst du jederzeit selbst löschen, in der App unter „Mehr“ › „Konto und Sicherung“ oder ohne App auf der <a href="loeschen.html">Löschseite</a>. Dabei werden Konto und Sicherung sofort gelöscht.</p>
+<p>Wenn du meinst, dass die Verarbeitung deiner Daten gegen das Datenschutzrecht verstößt, kannst du dich bei der Aufsichtsbehörde beschweren. In Österreich ist das die <b>Datenschutzbehörde</b>, Barichgasse 40–42, 1030 Wien, <a href="https://www.dsb.gv.at" rel="noopener">dsb.gv.at</a>.</p>
+
+<h2>7. Änderungen</h2>
+<p>Wenn sich die App ändert, passe ich diese Erklärung an. Es gilt die Fassung auf dieser Seite.</p>
+</div>
+</main>
+<footer><a href="./" style="color:inherit">Night Stats</a> · Maximilian Milinovsky, St. Pölten · <a href="loeschen.html" style="color:inherit">Konto löschen</a></footer>
+</body>
+</html>
