@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1a1e">
+<title>Night Stats</title>
+<style>
+@font-face{font-family:Figtree;src:url(figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
+:root{--bg:#0b1a1e;--card:#12262b;--up:#1b353b;--line:#27454c;--ink:#eaf3f0;--dim:#a3bab8;--mint:#2f9e8c;--mintL:#8fe0cf;--coral:#e0705c;--coralL:#ffb3a2}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 17px/1.5 Figtree,system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+.sky{position:relative;height:42vh;min-height:220px;max-height:380px;overflow:hidden;background:linear-gradient(#0b1a1e,#2c6a68)}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+.tw{animation:tw 4s ease-in-out infinite}.tw:nth-child(3n){animation-delay:-1.3s}.tw:nth-child(3n+1){animation-delay:-2.6s}
+@keyframes tw{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.tw{animation:none}}
+main{flex:1;width:min(100%,460px);margin:-56px auto 0;padding:0 18px 32px;position:relative}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px 22px 22px;box-shadow:0 24px 60px #0007}
+.badge{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin:0 0 14px;background:var(--up)}
+.badge svg{width:34px;height:34px}
+h1{font-size:28px;line-height:1.2;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 12px;color:var(--dim)}
+p.lead{color:var(--ink)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:18px;border:0;border-radius:30px;background:var(--mintL);color:#0b1a1e;font:600 18px Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.55}
+label{display:block;margin:14px 0 0;font-size:15px;color:var(--dim)}
+input{display:block;width:100%;margin-top:6px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);font:400 17px Figtree,system-ui,sans-serif}
+input:focus{outline:2px solid var(--mintL);outline-offset:1px}
+.err{color:var(--coralL);min-height:1.5em;margin:10px 0 0;font-size:15px}
+.note{margin-top:16px;padding:12px 14px;border-radius:16px;background:var(--up);font-size:15px;color:var(--dim)}
+footer{text-align:center;color:var(--dim);font-size:13px;padding:0 18px 24px;opacity:.8}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+<svg viewBox="0 0 800 380" preserveAspectRatio="xMidYMax slice">
+<g fill="#d8efe8"><circle class="tw" cx="80" cy="60" r="1.6"/><circle class="tw" cx="170" cy="120" r="1.1"/><circle class="tw" cx="260" cy="45" r="1.4"/><circle class="tw" cx="340" cy="150" r="1"/><circle class="tw" cx="420" cy="80" r="1.5"/><circle class="tw" cx="610" cy="140" r="1.2"/><circle class="tw" cx="690" cy="55" r="1.6"/><circle class="tw" cx="750" cy="170" r="1"/><circle class="tw" cx="40" cy="190" r="1.1"/><circle class="tw" cx="470" cy="200" r="1"/></g>
+<circle cx="560" cy="88" r="30" fill="#f6e3c8"/><circle cx="572" cy="80" r="27" fill="#163e42" opacity=".18"/>
+<path d="M0 300 Q120 230 240 270 T480 250 T800 240 V380 H0Z" fill="#23585a"/>
+<path d="M0 330 Q160 280 330 315 T640 300 T800 310 V380 H0Z" fill="#163e42"/>
+<g fill="#0f2b2f"><path d="M150 330 l18 -60 l18 60z"/><path d="M172 334 l14 -46 l14 46z"/><path d="M590 322 l20 -66 l20 66z"/><path d="M618 326 l15 -50 l15 50z"/><path d="M640 330 l12 -40 l12 40z"/></g>
+</svg>
+</div>
+<main>
+<div class="card" id="box">
+  <div class="badge" id="ico"></div>
+  <h1 id="ttl">Night Stats</h1>
+  <p class="lead" id="txt">Schlaftracker mit sanftem Wecker.</p>
+  <p id="sub" hidden></p>
+  <form id="pwForm" hidden autocomplete="on">
+    <input type="email" name="email" autocomplete="username" hidden>
+    <label>Neues Passwort<input type="password" id="p1" autocomplete="new-password" minlength="8" required></label>
+    <label>Noch einmal<input type="password" id="p2" autocomplete="new-password" minlength="8" required></label>
+    <p class="err" id="pwErr" role="alert"></p>
+    <div class="note">Deine Sicherung ist mit dem alten Passwort verschlüsselt. Mit einem neuen Passwort lässt sie sich nicht mehr öffnen. Konto und Käufe bleiben erhalten, die nächste Sicherung startet neu.</div>
+    <button class="btn" id="pwGo" type="submit">Passwort speichern</button>
+  </form>
+  <a class="btn" id="open" href="nightstats://confirm" hidden>Night Stats öffnen</a>
+  <p id="close" hidden style="margin:14px 0 0;text-align:center;font-size:15px">Du kannst dieses Fenster jetzt schließen.</p>
+</div>
+</main>
+<footer>Night Stats · Demili</footer>
+<script>
+(() => {
+  /* Supabase: öffentliche Werte, dieselben wie in der App. Geheime Schlüssel gehören nie hierher. */
+  const SB = 'https://rafxgpvdsrsjyptyacvn.supabase.co', KEY = 'sb_publishable_oShWu7BBLZ6JcrwZmkKVzA_M6vABTi-';
+  const $ = s => document.querySelector(s);
+  const ok = '<svg viewBox="0 0 24 24" fill="none" stroke="#8fe0cf" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const bad = '<svg viewBox="0 0 24 24" fill="none" stroke="#ffb3a2" stroke-width="2.6" stroke-linecap="round"><path d="M12 7v6M12 17h.01"/></svg>';
+  const key = '<svg viewBox="0 0 24 24" fill="none" stroke="#8fe0cf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></svg>';
+  const moon = '<svg viewBox="0 0 24 24" fill="#f6e3c8"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+
+  /* Supabase hängt das Ergebnis an die Adresse an: #access_token=…&type=signup oder #error=…&error_code=… */
+  const q = new URLSearchParams(location.hash.slice(1) + '&' + location.search.slice(1));
+  const token = q.get('access_token'), type = q.get('type'), code = q.get('error_code') || q.get('error');
+  /* Token sofort aus der Adresszeile und dem Verlauf entfernen */
+  if (location.hash || location.search) history.replaceState(null, '', location.pathname);
+
+  const android = /Android/i.test(navigator.userAgent);
+  const show = (icon, title, text, sub) => { $('#ico').innerHTML = icon; $('#ttl').textContent = title; $('#txt').textContent = text; if (sub) { $('#sub').textContent = sub; $('#sub').hidden = false; } };
+  const back = (to = 'confirm') => { $('#open').href = 'nightstats://' + to; if (android) $('#open').hidden = false; else $('#close').hidden = false; };
+
+  if (code) {
+    const expired = /expired|otp/i.test(code + (q.get('error_description') || ''));
+    show(bad, expired ? 'Link abgelaufen' : 'Das hat nicht geklappt',
+      expired ? 'Dieser Link ist abgelaufen oder wurde schon benutzt.' : 'Der Link ließ sich nicht bestätigen.',
+      'Hol dir in der App einen neuen Link: „Konto erstellen“ für die Bestätigung, „Passwort vergessen?“ zum Zurücksetzen.');
+    back('login');
+  } else if (token && type === 'recovery') {
+    show(key, 'Neues Passwort', 'Wähl ein neues Passwort für dein Night-Stats-Konto. Mindestens 8 Zeichen.');
+    $('#pwForm').hidden = false; $('#p1').focus();
+    $('#pwForm').onsubmit = async e => {
+      e.preventDefault();
+      const a = $('#p1').value, b = $('#p2').value;
+      if (a.length < 8) return $('#pwErr').textContent = 'Mindestens 8 Zeichen.';
+      if (a !== b) return $('#pwErr').textContent = 'Die beiden Passwörter sind verschieden.';
+      $('#pwGo').disabled = true; $('#pwErr').textContent = '';
+      try {
+        const r = await fetch(SB + '/auth/v1/user', { method: 'PUT', headers: { apikey: KEY, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify({ password: a }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) throw Error(/expired|invalid jwt|token/i.test(j.msg || j.message || '') ? 'Der Link ist abgelaufen. Fordere in der App einen neuen an.' : /same|different/i.test(j.msg || j.message || '') ? 'Das neue Passwort muss sich vom alten unterscheiden.' : /weak|short|least/i.test(j.msg || j.message || '') ? 'Das Passwort ist zu einfach.' : 'Speichern ging nicht (' + r.status + ').');
+        $('#pwForm').hidden = true;
+        show(ok, 'Passwort geändert', 'Melde dich in der App mit dem neuen Passwort an.');
+        back('login');
+      } catch (x) { $('#pwErr').textContent = x.message; $('#pwGo').disabled = false; }
+    };
+  } else if (token) {
+    show(ok, type === 'email_change' ? 'E-Mail geändert' : 'Konto bestätigt', type === 'email_change' ? 'Deine neue E-Mail-Adresse ist bestätigt.' : 'Deine E-Mail-Adresse ist bestätigt. Melde dich jetzt in der App mit E-Mail und Passwort an.');
+    back();
+  } else {
+    show(moon, 'Night Stats', 'Schlaftracker mit sanftem Wecker, Einschlafhilfen und Schlafstatistik.');
+  }
+})();
+</script>
+</body>
+</html>
